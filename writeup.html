@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writeup | Bri</title>
+  <meta name="description" content="CTF writeup">
+  <meta name="theme-color" content="#070b10">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to content</a>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="logo" href="index.html" id="logo">me@portfolio:~$</a>
+      <div class="nav-tools">
+        <a class="btn" href="index.html#writeups" style="padding:7px 14px">All writeups</a>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme" title="Toggle theme">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article" id="article">
+    <p class="empty">Loading writeup...</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="index.html">← Back to portfolio</a>
+      <a href="#article">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <noscript><p style="padding:24px">This page needs JavaScript enabled.</p></noscript>
+  <script src="data/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/writeup.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bri | Cybersecurity Portfolio</title>
+  <meta name="description" content="Portfolio of Bri: cybersecurity and ethical hacking student. Projects, CTF writeups, certificates and an interactive terminal.">
+  <meta name="theme-color" content="#070b10">
+  <link rel="canonical" href="https://anikritshrestha.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Social share preview (edit the title/description to match your content) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bri | Cybersecurity Portfolio">
+  <meta property="og:title" content="Bri | Cybersecurity Portfolio">
+  <meta property="og:description" content="Ethical hacking projects, CTF writeups, certificates and an interactive terminal.">
+  <meta property="og:url" content="https://anikritshrestha.github.io/">
+  <meta property="og:image" content="https://anikritshrestha.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bri | Cybersecurity Portfolio">
+  <meta name="twitter:description" content="Ethical hacking projects, CTF writeups, certificates and an interactive terminal.">
+  <meta name="twitter:image" content="https://anikritshrestha.github.io/assets/og-image.png">
+
+  <script>
+    /* dark is the default; apply the visitor's saved choice before first paint to avoid a flash */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="progress"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="logo" href="#home" id="logo">bri@portfolio:~$</a>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#writeups">Writeups</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#achievements">Awards</a></li>
+          <li><a href="#terminal">Terminal</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to light theme" title="Toggle theme">☀</button>
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="pill" id="h-pill" hidden><i></i><span id="h-status"></span></p>
+          <p class="prompt"><span>$</span> whoami</p>
+          <h1>Hi, I'm <em id="h-name">Bri</em>.</h1>
+          <p class="typed-line" aria-live="off"><span id="typed"></span><span class="cursor"></span></p>
+          <p class="lead" id="h-tagline"></p>
+          <div class="btn-row">
+            <a class="btn primary" href="#projects">View projects</a>
+            <a class="btn" href="#writeups">Read writeups</a>
+            <a class="btn" href="#terminal">Try my terminal</a>
+            <a class="btn ghost" id="h-cv" href="#" download>Download CV</a>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="term">
+            <div class="term-bar"><i></i><i></i><i></i><span>kali@bri: ~</span></div>
+            <pre id="term-body"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>01</span> About me</h2>
+        <div class="about-grid reveal">
+          <div class="photo-frame"><img id="a-photo" alt="Profile photo"><div class="photo-ph" id="a-ph">Add your photo at<br><code>assets/profile/photo.jpg</code></div></div>
+          <div>
+            <div id="a-intro"></div>
+            <h3 class="mini">Career objective</h3>
+            <p id="a-obj"></p>
+            <h3 class="mini">Interests</h3>
+            <div class="chips" id="a-interests"></div>
+            <dl class="facts" id="a-facts"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>02</span> Education</h2>
+        <div class="timeline" id="edu-list"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>03</span> Technical skills</h2>
+        <div class="skill-grid" id="skill-list"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>04</span> Projects</h2>
+        <div class="filters" id="proj-filters" role="group" aria-label="Filter projects"></div>
+        <div class="grid" id="proj-list"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>05</span> Certificates gallery</h2>
+        <div class="filters" id="cert-filters" role="group" aria-label="Filter certificates"></div>
+        <div class="grid cert-grid" id="cert-list"></div>
+      </div>
+    </section>
+
+    <!-- WRITEUPS -->
+    <section id="writeups">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>06</span> CTF writeups</h2>
+        <input class="search" id="wu-search" type="search" placeholder="Search writeups (title, tool, category)..." aria-label="Search writeups">
+        <div class="filters" id="wu-filters" role="group" aria-label="Filter writeups"></div>
+        <div class="grid" id="wu-list"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>07</span> Practical experience</h2>
+        <div class="grid profile-grid" id="exp-profiles"></div>
+        <div class="timeline" id="exp-timeline"></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>08</span> Achievements</h2>
+        <div class="grid" id="ach-list"></div>
+      </div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="terminal">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>09</span> Try my terminal</h2>
+        <div class="tbox reveal">
+          <div class="term-bar"><div class="l"><i></i><i></i><i></i><span>visitor@portfolio: ~</span></div></div>
+          <div id="t-out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"></div>
+          <form class="t-in" id="t-form" autocomplete="off" style="border-radius:0;border-width:1px 0 0;padding:11px 18px;background:none;gap:10px">
+            <label for="t-input" style="color:#3ddc97;font-size:0.84rem">visitor@portfolio:~$</label>
+            <input id="t-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Terminal command" placeholder="type help and press Enter">
+          </form>
+        </div>
+        <div class="t-hints" id="t-hints"></div>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv">
+      <div class="wrap">
+        <div class="cv-banner reveal">
+          <div>
+            <h2 class="sec-title" style="margin:0 0 6px"><span>10</span> Curriculum vitae</h2>
+            <p>Want the full picture? Download my latest CV.</p>
+          </div>
+          <a class="btn primary" id="cv-btn" href="#" download>Download CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span>11</span> Contact me</h2>
+        <div class="contact-grid reveal">
+          <div>
+            <p class="lead">Have a question, an opportunity or just want to talk security? Send a message or find me on the platforms below.</p>
+            <ul class="contact-list" id="contact-list"></ul>
+          </div>
+          <form id="contact-form" autocomplete="on">
+            <label>Name<input name="name" required maxlength="80"></label>
+            <label>Email<input name="email" type="email" required maxlength="120"></label>
+            <label>Message<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+            <button class="btn primary" type="submit">Send message</button>
+            <p class="form-note">This opens your email app with the message filled in.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="f-text"></span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Modal / lightbox -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Details">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-x" id="modal-x" type="button" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <noscript><p style="padding:24px;color:#fff;background:#111">This portfolio needs JavaScript enabled to display its content.</p></noscript>
+
+  <script src="data/data.js"></script>
+<script src="js/publish.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/terminal.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/design-d.js"></script>
+</body>
+</html>
